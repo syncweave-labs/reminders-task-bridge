@@ -5179,10 +5179,6 @@ def auto_reauth_retry_wait_seconds(
     return seconds_until_retry(last_started, interval, now=now)
 
 
-def recent_auto_reauth(config: dict[str, Any], status: dict[str, Any]) -> bool:
-    return auto_reauth_retry_wait_seconds(config, status) > 0
-
-
 def truncate_notification_text(value: str, limit: int = 180) -> str:
     collapsed = " ".join(str(value).split())
     if len(collapsed) <= limit:
